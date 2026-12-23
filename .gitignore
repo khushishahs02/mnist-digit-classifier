@@ -20,6 +20,7 @@ ENV/
 # Datasets & trained model artifacts (keep folder placeholders)
 data/*
 !data/.gitkeep
+notebooks/data/
 models/*
 !models/.gitkeep
 

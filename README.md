@@ -1,29 +1,46 @@
 # MNIST Digit Classifier
 
-A personal deep learning learning project focused on building foundational intuition—starting from tensor basics—and working toward handwritten digit classification on the MNIST dataset using PyTorch.
+A personal deep learning learning project focused on building foundational intuition—from PyTorch tensor basics to MLP and CNN handwritten digit classifiers on MNIST.
 
 ## Scope
 
 - **Purpose:** Purely an educational project for learning deep learning concepts step by step.
-- **Current Focus:** Practicing tensor operations and setting up the MNIST data loading, splitting, and visualization pipeline before moving on to model building, training, and evaluation.
+- **Approach:** One idea per notebook in `notebooks/` backed by shared, reusable code in `src/`.
 
-## Current Status
+## Setup
 
-- [x] Initialize project structure and Git repository
-- [x] Practice PyTorch tensor fundamentals (`notebooks/tensor_basics.ipynb` — tensor creation, shapes, reshaping, matrix multiplication)
-- [x] Load and explore the MNIST dataset (`notebooks/mnist_data_exploration.ipynb` — normalization, 50k/10k train/val split, `DataLoader` batching, class counts, sample visualization)
-- [ ] Implement, train, and evaluate a baseline digit classifier
+```powershell
+pip install -r requirements.txt
+```
 
 ## Project Structure
 
 ```text
 mnist-digit-classifier/
-├── data/                              # Local MNIST dataset storage (gitignored, except .gitkeep)
-├── models/                            # Saved model checkpoints/weights (gitignored, except .gitkeep)
-├── notebooks/                         # Jupyter notebooks for step-by-step learning
-│   ├── tensor_basics.ipynb            # PyTorch tensor shapes, reshaping, and matrix multiplication
-│   └── mnist_data_exploration.ipynb   # MNIST loading, transforms, train/val/test loaders, and plots
-├── src/                               # Reusable Python modules (scripts to be added later)
+├── README.md
+├── requirements.txt
 ├── .gitignore
-└── README.md
+├── notebooks/                        # Learning log, one idea per notebook
+│   ├── 01_tensor_basics.ipynb        # Tensor shapes, indexing, reshaping, matrix multiplication
+│   ├── 02_data_exploration.ipynb     # MNIST split sizes, class balance, sample digit plots
+│   ├── 03_mlp_baseline.ipynb         # Two-layer MLP baseline trained with SGD
+│   ├── 04_cnn.ipynb                  # Manual 2D conv, SimpleCNN shape check, ProperCNN + augmentation
+│   └── 05_error_analysis.ipynb       # Confusion matrix and misclassified digit inspection
+├── src/
+│   ├── data.py                       # Transforms, train/val/test split, DataLoaders
+│   ├── models.py                     # MNISTMLP, SimpleCNN, and ProperCNN classes
+│   ├── engine.py                     # set_seed, train_one_epoch, evaluate, fit
+│   └── train.py                      # Optional CLI training entrypoint
+├── models/                           # Saved checkpoints (gitignored)
+├── results/                          # Training curves, confusion matrix, plots
+└── data/                             # Local MNIST dataset cache (gitignored)
+```
+
+## Optional CLI Training
+
+Run training from the project root:
+
+```powershell
+python -m src.train --model mlp --epochs 10
+python -m src.train --model cnn --epochs 10 --augment
 ```

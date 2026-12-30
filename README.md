@@ -1,11 +1,11 @@
 # MNIST Digit Classifier
 
-A personal deep learning learning project focused on building foundational intuition—from PyTorch tensor basics to MLP and CNN handwritten digit classifiers on MNIST.
+A personal deep learning learning project focused on building foundational intuition—from PyTorch tensor basics to classifying handwritten MNIST digits with a Convolutional Neural Network (CNN).
 
 ## Scope
 
 - **Purpose:** Purely an educational project for learning deep learning concepts step by step.
-- **Approach:** One idea per notebook in `notebooks/` backed by shared, reusable code in `src/`.
+- **Approach:** One idea per notebook in `notebooks/` backed by shared helper modules in `src/` (`data.py`, `models.py`, `engine.py`).
 
 ## Setup
 
@@ -29,18 +29,8 @@ mnist-digit-classifier/
 ├── src/
 │   ├── data.py                       # Transforms, train/val/test split, DataLoaders
 │   ├── models.py                     # MNISTMLP, SimpleCNN, and ProperCNN classes
-│   ├── engine.py                     # set_seed, train_one_epoch, evaluate, fit
-│   └── train.py                      # Optional CLI training entrypoint
+│   └── engine.py                     # set_seed, train_one_epoch, evaluate, fit
 ├── models/                           # Saved checkpoints (gitignored)
 ├── results/                          # Training curves, confusion matrix, plots
 └── data/                             # Local MNIST dataset cache (gitignored)
-```
-
-## Optional CLI Training
-
-Run training from the project root:
-
-```powershell
-python -m src.train --model mlp --epochs 10
-python -m src.train --model cnn --epochs 10 --augment
 ```
